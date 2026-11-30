@@ -30,5 +30,5 @@ Aucun 😎
 Autoriser l'ouverture de l'app outre le message d'avertissement (peut-être dans les paramètres pour certains systèmes).
 
 #### 4. Attendre un peu !
-L'app met du temps  s'ouvrir la première fois...
+L'app met du temps à s'ouvrir la première fois...
 
