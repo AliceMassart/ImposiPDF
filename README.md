@@ -32,3 +32,6 @@ Autoriser l'ouverture de l'app outre le message d'avertissement (peut-être dans
 #### 4. Attendre un peu !
 L'app met du temps à s'ouvrir la première fois...
 
+## Auteurs
+Alice Massart
+Assistée par agent pour le développement : Claude Sonnet 5
