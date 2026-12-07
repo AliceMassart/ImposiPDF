@@ -12,6 +12,7 @@ __pycache__/
 # PyInstaller
 build/
 dist/
+*.spec
 
 # Environnements virtuels
 venv/

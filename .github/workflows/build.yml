@@ -1,4 +1,4 @@
-name: Build Windows & Linux
+name: Build Windows, macOS & Linux
 
 on:
   workflow_dispatch:
@@ -19,13 +19,16 @@ jobs:
       matrix:
         include:
           - os: windows-latest
-            name: ImposiPDF-Windows
+            canal: Win
+          - os: macos-latest
+            canal: Mac
           - os: ubuntu-22.04
-            name: ImposiPDF-Linux
+            canal: Linux
     runs-on: ${{ matrix.os }}
     defaults:
       run:
         working-directory: ImposiPDF
+        shell: bash
 
     steps:
       - uses: actions/checkout@v4
@@ -47,12 +50,25 @@ jobs:
 
       - name: Build (Windows)
         if: runner.os == 'Windows'
-        run: >
-          pyinstaller --noconfirm --onefile --windowed
-          --name ImposiPDF
-          --icon logo-imposition.ico
-          --collect-data customtkinter
-          ImposiPDF.py
+        run: |
+          pyinstaller --noconfirm --onefile --windowed \
+            --name ImposiPDF \
+            --icon logo-imposition.ico \
+            --collect-data customtkinter \
+            ImposiPDF.py
+          mkdir -p dist/IMPOSIPDF__Win
+          mv dist/ImposiPDF.exe dist/IMPOSIPDF__Win/
+
+      - name: Build (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          pyinstaller --noconfirm --windowed \
+            --name IMPOSIPDF__Mac \
+            --icon logo-imposition.icns \
+            --collect-data customtkinter \
+            ImposiPDF.py
+          mkdir -p dist/IMPOSIPDF__Mac
+          mv dist/IMPOSIPDF__Mac.app dist/IMPOSIPDF__Mac/
 
       - name: Build (Linux)
         if: runner.os == 'Linux'
@@ -61,21 +77,21 @@ jobs:
             --name ImposiPDF \
             --collect-data customtkinter \
             ImposiPDF.py
-          cd dist && tar -czf ImposiPDF-Linux.tar.gz ImposiPDF
+          mkdir -p dist/IMPOSIPDF__Linux
+          mv dist/ImposiPDF dist/IMPOSIPDF__Linux/
+
+      - name: Archive for release
+        run: tar -czf dist/IMPOSIPDF__${{ matrix.canal }}.tar.gz -C dist IMPOSIPDF__${{ matrix.canal }}
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.name }}
-          path: |
-            ImposiPDF/dist/ImposiPDF.exe
-            ImposiPDF/dist/ImposiPDF-Linux.tar.gz
+          name: IMPOSIPDF__${{ matrix.canal }}
+          path: ImposiPDF/dist/IMPOSIPDF__${{ matrix.canal }}
           if-no-files-found: error
 
       - name: Attach to GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            ImposiPDF/dist/ImposiPDF.exe
-            ImposiPDF/dist/ImposiPDF-Linux.tar.gz
+          files: ImposiPDF/dist/IMPOSIPDF__${{ matrix.canal }}.tar.gz

@@ -12,10 +12,8 @@ Il permet de transformer un PDF standard en un PDF prêt à être imprimé en li
 ---
 ## Contenu du dossier
 
-Le dossier `ImposiPDF` contient :
-- `ImposiPDF/` → code source
-- `IMPOSIPDF__Mac/` → version macOS de l'application (contient .app)
-- `IMPOSIPDF__Win/` → version Windows de l'application (contient .exe)
+Le dossier `ImposiPDF` contient le code source. Les applications prêtes à l'emploi (macOS, Windows, Linux) ne sont plus versionnées ici : elles sont générées automatiquement par GitHub Actions.
+
 ---
 
 ## Prérequis
@@ -24,8 +22,10 @@ Aucun 😎
 
 ## Étapes d’installation
 
-1. Télécharger le dossier `ImposiPDF/`.  
-2. À l'intérieur, récupérer l'application correspondante à votre système d'exploitation et la dupliquer dans vos applications pour macOS ou dans le dossier qui vous arrange pour Windows.
+1. Télécharger l'application correspondant à votre système :
+   - Depuis l'onglet **Actions** du repo (dernier run du workflow "Build Windows, macOS & Linux"), artifact `IMPOSIPDF__Mac`, `IMPOSIPDF__Win` ou `IMPOSIPDF__Linux`.
+   - Ou depuis une **Release** taguée (`vX.Y.Z`), qui contient les mêmes archives.
+2. Décompresser et récupérer l'application correspondant à votre système d'exploitation, puis la dupliquer dans vos applications pour macOS ou dans le dossier qui vous arrange pour Windows/Linux.
 3. Double-cliquer pour ouvrir l'app.  
 Autoriser l'ouverture de l'app outre le message d'avertissement (peut-être dans les paramètres pour certains systèmes).
 
